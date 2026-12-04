@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>Randevu talebi | Psikolog Sibel Tanrıverdi</title>
+<title>Randevu ve bilgi talebi | Psikolog Sibel Tanrıverdi</title>
 <meta name="description" content="Randevu için kısa formu doldurun; size en kısa sürede dönüş yapılır.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://sibeltanriverdi.com/on-gorusme/">
@@ -46,11 +46,18 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
   <nav><a href="/yazilar/">Yazılar</a><a href="/testler/">Testler</a><a href="/#iletisim">İletişim</a></nav>
 </div></header>
 <main><div class="wrap">
-<p class="crumb"><a href="/">Ana sayfa</a> / Randevu talebi</p>
-<h1>Randevu talebi</h1>
+<p class="crumb"><a href="/">Ana sayfa</a> / Randevu ve bilgi</p>
+<h1>Randevu ve bilgi talebi</h1>
 <p class="lead">Size daha iyi yardımcı olabilmem için birkaç kısa soru. Formu gönderdikten sonra size en kısa sürede telefonla ya da e-postayla dönüş yapılacaktır.</p>
 
 <form id="pre" novalidate>
+  <fieldset>
+    <legend>Ne yapmak istersiniz?</legend>
+    <div class="choices">
+      <label><input type="radio" name="tur" value="Randevu"> Randevu almak istiyorum</label>
+      <label><input type="radio" name="tur" value="Bilgi"> Önce bilgi almak istiyorum</label>
+    </div>
+  </fieldset>
   <div class="row2">
     <label for="p-name">Ad soyad<input id="p-name" type="text" autocomplete="name" required></label>
     <label for="p-phone">Telefon numarası<input id="p-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+90 5xx xxx xx xx" required></label>
@@ -59,6 +66,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
     <label for="p-mail">E-posta<input id="p-mail" type="email" autocomplete="email" required></label>
     <label for="p-country">Yaşadığınız ülke <span class="opt">(isteğe bağlı)</span><input id="p-country" type="text" autocomplete="country-name" placeholder="Türkiye"></label>
   </div>
+  <div id="appt" hidden style="display:grid;gap:18px">
   <fieldset>
     <legend>Görüşme kimin için?</legend>
     <div class="choices">
@@ -91,8 +99,10 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
   </fieldset>
   <label for="p-budget">Terapi için ayırabileceğiniz seans başı bütçe <span class="opt">(isteğe bağlı)</span><input id="p-budget" type="text" maxlength="80">
     <span class="hint">Size en uygun yönlendirmeyi yapabilmemiz için soruyoruz.</span></label>
-  <label for="p-consent" class="consent"><input id="p-consent" type="checkbox" required><span><a href="/#gizlilik" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum; bu formda paylaştığım bilgilerin randevu talebime dönüş yapılması amacıyla işlenmesine ve bu amaçla yurt dışındaki sunuculara aktarılmasına açık rıza veriyorum.</span></label>
-  <p class="err" id="p-err" hidden>Lütfen ad soyad, telefon, e-posta, kimin için olduğu, en az bir konu ve terapi sorusunu doldurup onay kutusunu işaretleyin.</p>
+  </div>
+  <label for="p-msg">Sorunuz ya da mesajınız <span class="opt">(isteğe bağlı)</span><textarea id="p-msg" rows="3" maxlength="1000" style="font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%"></textarea></label>
+  <label for="p-consent" class="consent"><input id="p-consent" type="checkbox" required><span><a href="/#gizlilik" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum; bu formda paylaştığım bilgilerin talebime dönüş yapılması amacıyla işlenmesine ve bu amaçla yurt dışındaki sunuculara aktarılmasına açık rıza veriyorum.</span></label>
+  <p class="err" id="p-err" hidden>Lütfen ne yapmak istediğinizi seçin, ad soyad, telefon ve e-postayı yazın, randevu için kimin için olduğunu, en az bir konuyu ve terapi sorusunu doldurup onay kutusunu işaretleyin.</p>
   <button class="btn" type="submit">Gönder</button>
 </form>
 
@@ -109,6 +119,9 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
   var $ = function (id) { return document.getElementById(id); };
   var AUTO = "Merhaba,\n\nRandevu talebiniz bana ulaştı, ilginiz için teşekkür ederim. Aşağıda seanslar ve ücretler hakkında bilgileri bulabilirsiniz.\n\nSÜREÇ NASIL İŞLİYOR?\n1. Terapi desteği almak isterseniz, size uygun gün ve saatleri bu e-postaya yanıt olarak yazıyorsunuz.\n2. Ben size dönüş yaparak ilk seansın gününü ve saatini netleştiriyorum.\n3. İlk seanstan önce ön bilgi formunu doldurmanızı rica ediyorum.\n\nSEANS BİLGİLERİ\n- Seanslar online, Google Meet üzerinden ve Türkçe yapılır.\n- Bir seans 45 dakikadır. Genellikle haftada bir seansla başlanır.\n- Çalıştığım yaklaşımlar: Bilişsel Davranışçı Terapi (BDT), EMDR, Kabul ve Kararlılık Terapisi (ACT) ve Hipnoterapi.\n- Çalışma saatleri: hafta içi 09.00-19.00, salı ve perşembe 22.00'ye kadar (Türkiye saati).\n\nÜCRET VE ÖDEME\n- Türkiye: 2.000 TL\n- Avrupa: 75 €\n- ABD ve diğer ülkeler: 80 $\n- Ödeme seanstan önce havale/EFT veya Wise ile yapılır.\n- Seans iptali ya da ertelemesi en az 24 saat önceden bildirilmelidir. Daha geç bildirilen iptallerde seans ücreti alınır.\n\nTerapi desteği almak isterseniz, size uygun gün ve saatleri bu e-postaya yanıt olarak yazmanız yeterli.\n\nGİZLİLİK\nGörüşmelerimiz gizlidir ve kayıt alınmaz.\n\nÖn bilgi formu:\nhttps://docs.google.com/forms/d/17dDNpAPeaWpoi4RU7fAJhv3fWsCXqwWJSaRdr3qtkF8/viewform\n\nAcil bir durumdaysanız lütfen 112'yi arayın.\n\nSevgilerimle,\nUzm. Klinik Psk. Sibel Tanrıverdi\nhttps://sibeltanriverdi.com";
   var radio = function (n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
+  document.querySelectorAll('input[name="tur"]').forEach(function (r) {
+    r.addEventListener("change", function () { $("appt").hidden = radio("tur") !== "Randevu"; });
+  });
   document.querySelectorAll('input[name="yas"]').forEach(function (r) {
     r.addEventListener("change", function () { $("minor").hidden = radio("yas").indexOf("altı") < 0; });
   });
@@ -120,12 +133,13 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
       return c.value === "Diğer" && v("p-other") ? "Diğer: " + v("p-other") : c.value;
     });
     var ok = v("p-name") && v("p-phone").replace(/\D/g, "").length >= 7 && /.+@.+\..+/.test(v("p-mail")) &&
-      radio("yas") && topics.length && radio("once") && $("p-consent").checked;
+      radio("tur") && (radio("tur") === "Bilgi" || (radio("yas") && topics.length && radio("once"))) && $("p-consent").checked;
     $("p-err").hidden = !!ok;
     if (!ok) return;
-    var data = { _subject: "Randevu talebi - " + v("p-name"), _template: "table", _captcha: "false", _autoresponse: AUTO,
+    var bilgi = radio("tur") === "Bilgi";
+    var data = { _subject: (bilgi ? "Bilgi talebi - " : "Randevu talebi - ") + v("p-name"), talep: bilgi ? "Bilgi almak istiyor" : "Randevu almak istiyor", mesaj: v("p-msg"), _template: "table", _captcha: "false", _autoresponse: AUTO,
       ad_soyad: v("p-name"), telefon: v("p-phone"), email: v("p-mail"), ulke: v("p-country"),
-      kimin_icin: radio("yas"), destek_konusu: topics.join(", "), daha_once_terapi: radio("once"), butce: v("p-budget"), kvkk_onayi: "evet" };
+      kimin_icin: bilgi ? "" : radio("yas"), destek_konusu: bilgi ? "" : topics.join(", "), daha_once_terapi: bilgi ? "" : radio("once"), butce: bilgi ? "" : v("p-budget"), kvkk_onayi: "evet" };
     if (window.gtag) gtag("event", "on_gorusme_formu");
     fetch("https://formsubmit.co/ajax/psikologsibeltanriverdi@gmail.com", {
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), keepalive: true
