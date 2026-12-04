@@ -108,7 +108,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
 
 <div class="done" id="done" hidden>
   <h2>Teşekkürler, bilgileriniz iletildi.</h2>
-  <p>Sizlere en yakın sürede geri dönülecektir.</p>
+  <p>Sizlere en yakın sürede geri dönülecektir. Seanslar ve ücretler hakkındaki bilgiler e-postanıza gönderildi; gelen kutunuzda göremezseniz Spam klasörüne de bakın.</p>
 </div>
 
 <p class="note">Online terapi acil durumlar için uygun değildir. Kendinize ya da başkasına zarar verme düşünceniz varsa 112'yi arayın ya da en yakın acil servise başvurun.</p>
@@ -117,7 +117,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var AUTO = "Merhaba,\n\nRandevu talebiniz bana ulaştı, ilginiz için teşekkür ederim. Aşağıda seanslar ve ücretler hakkında bilgileri bulabilirsiniz.\n\nSÜREÇ NASIL İŞLİYOR?\n1. Terapi desteği almak isterseniz, size uygun gün ve saatleri bu e-postaya yanıt olarak yazıyorsunuz.\n2. Ben size dönüş yaparak ilk seansın gününü ve saatini netleştiriyorum.\n3. İlk seanstan önce ön bilgi formunu doldurmanızı rica ediyorum.\n\nSEANS BİLGİLERİ\n- Seanslar online, Google Meet üzerinden ve Türkçe yapılır.\n- Bir seans 45 dakikadır. Genellikle haftada bir seansla başlanır.\n- Çalıştığım yaklaşımlar: Bilişsel Davranışçı Terapi (BDT), EMDR, Kabul ve Kararlılık Terapisi (ACT) ve Hipnoterapi.\n- Çalışma saatleri: hafta içi 09.00-19.00, salı ve perşembe 22.00'ye kadar (Türkiye saati).\n\nÜCRET VE ÖDEME\n- Türkiye: 2.000 TL\n- Avrupa: 75 €\n- ABD ve diğer ülkeler: 80 $\n- Ödeme seanstan önce havale/EFT veya Wise ile yapılır.\n- Seans iptali ya da ertelemesi en az 24 saat önceden bildirilmelidir. Daha geç bildirilen iptallerde seans ücreti alınır.\n\nTerapi desteği almak isterseniz, size uygun gün ve saatleri bu e-postaya yanıt olarak yazmanız yeterli.\n\nGİZLİLİK\nGörüşmelerimiz gizlidir ve kayıt alınmaz.\n\nÖn bilgi formu:\nhttps://docs.google.com/forms/d/17dDNpAPeaWpoi4RU7fAJhv3fWsCXqwWJSaRdr3qtkF8/viewform\n\nAcil bir durumdaysanız lütfen 112'yi arayın.\n\nSevgilerimle,\nUzm. Klinik Psk. Sibel Tanrıverdi\nhttps://sibeltanriverdi.com";
+  var AUTO = "Merhaba,\n\nTalebiniz bana ulaştı, ilginiz için teşekkür ederim. Aşağıda seanslar ve ücretler hakkında bilgileri bulabilirsiniz.\n\nSÜREÇ NASIL İŞLİYOR?\n1. Terapi desteği almak isterseniz, size uygun gün ve saatleri bu e-postaya yanıt olarak yazıyorsunuz.\n2. Ben size dönüş yaparak ilk seansın gününü ve saatini netleştiriyorum.\n3. İlk seanstan önce ön bilgi formunu doldurmanızı rica ediyorum.\n\nSEANS BİLGİLERİ\n- Seanslar online, Google Meet üzerinden ve Türkçe yapılır.\n- Bir seans 45 dakikadır. Genellikle haftada bir seansla başlanır.\n- Çalıştığım yaklaşımlar: Bilişsel Davranışçı Terapi (BDT), EMDR, Kabul ve Kararlılık Terapisi (ACT) ve Hipnoterapi.\n- Çalışma saatleri: hafta içi 09.00-19.00, salı ve perşembe 22.00'ye kadar (Türkiye saati).\n\nÜCRET VE ÖDEME\n- Türkiye: 2.000 TL\n- Avrupa: 75 €\n- ABD ve diğer ülkeler: 80 $\n- Ödeme seanstan önce havale/EFT veya Wise ile yapılır.\n- Seans iptali ya da ertelemesi en az 24 saat önceden bildirilmelidir. Daha geç bildirilen iptallerde seans ücreti alınır.\n\nTerapi desteği almak isterseniz, size uygun gün ve saatleri bu e-postaya yanıt olarak yazmanız yeterli.\n\nGİZLİLİK\nGörüşmelerimiz gizlidir ve kayıt alınmaz.\n\nÖn bilgi formu:\nhttps://docs.google.com/forms/d/17dDNpAPeaWpoi4RU7fAJhv3fWsCXqwWJSaRdr3qtkF8/viewform\n\nAcil bir durumdaysanız lütfen 112'yi arayın.\n\nSevgilerimle,\nUzm. Klinik Psk. Sibel Tanrıverdi\nhttps://sibeltanriverdi.com";
   var radio = function (n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
   document.querySelectorAll('input[name="tur"]').forEach(function (r) {
     r.addEventListener("change", function () { $("appt").hidden = radio("tur") !== "Randevu"; });
@@ -125,6 +125,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
   document.querySelectorAll('input[name="yas"]').forEach(function (r) {
     r.addEventListener("change", function () { $("minor").hidden = radio("yas").indexOf("altı") < 0; });
   });
+  if (/[?&]gonderildi=1/.test(location.search)) { $("pre").hidden = true; $("done").hidden = false; }
   $("p-other-box").addEventListener("change", function () { $("p-other").hidden = !this.checked; if (this.checked) $("p-other").focus(); });
   $("pre").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -137,15 +138,17 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
     $("p-err").hidden = !!ok;
     if (!ok) return;
     var bilgi = radio("tur") === "Bilgi";
-    var data = { _subject: (bilgi ? "Bilgi talebi - " : "Randevu talebi - ") + v("p-name"), talep: bilgi ? "Bilgi almak istiyor" : "Randevu almak istiyor", mesaj: v("p-msg"), _template: "table", _captcha: "false", _autoresponse: AUTO,
+    var data = { _subject: (bilgi ? "Bilgi talebi - " : "Randevu talebi - ") + v("p-name"), talep: bilgi ? "Bilgi almak istiyor" : "Randevu almak istiyor", mesaj: v("p-msg"), _template: "table", _autoresponse: AUTO,
       ad_soyad: v("p-name"), telefon: v("p-phone"), email: v("p-mail"), ulke: v("p-country"),
       kimin_icin: bilgi ? "" : radio("yas"), destek_konusu: bilgi ? "" : topics.join(", "), daha_once_terapi: bilgi ? "" : radio("once"), butce: bilgi ? "" : v("p-budget"), kvkk_onayi: "evet" };
     if (window.gtag) gtag("event", "on_gorusme_formu");
-    fetch("https://formsubmit.co/ajax/psikologsibeltanriverdi@gmail.com", {
-      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), keepalive: true
-    }).catch(function () {});
-    $("pre").hidden = true; $("done").hidden = false;
-    $("done").scrollIntoView({ block: "center", behavior: "smooth" });
+    data._next = "https://sibeltanriverdi.com/on-gorusme/?gonderildi=1";
+    var f = document.createElement("form");
+    f.method = "POST"; f.action = "https://formsubmit.co/psikologsibeltanriverdi@gmail.com"; f.acceptCharset = "UTF-8"; f.hidden = true;
+    Object.keys(data).forEach(function (k) {
+      var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = data[k]; f.appendChild(i);
+    });
+    document.body.appendChild(f); f.submit();
   });
 })();
 </script>
