@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>Ücretsiz ön görüşme | Psikolog Sibel Tanrıverdi</title>
-<meta name="description" content="Ücretsiz 10 dakikalık ön görüşme için kısa formu doldurun, ardından takvimden size uygun saati seçin.">
+<title>Randevu talebi | Psikolog Sibel Tanrıverdi</title>
+<meta name="description" content="Randevu için kısa formu doldurun; size en kısa sürede dönüş yapılır.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://sibeltanriverdi.com/on-gorusme/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -46,10 +46,9 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
   <nav><a href="/yazilar/">Yazılar</a><a href="/testler/">Testler</a><a href="/#iletisim">İletişim</a></nav>
 </div></header>
 <main><div class="wrap">
-<p class="crumb"><a href="/">Ana sayfa</a> / Ön görüşme</p>
-<h1>Ücretsiz ön görüşme</h1>
-<p class="lead">10 dakikalık ön görüşmeye daha iyi hazırlanabilmem için birkaç kısa soru. Formu gönderdikten sonra takvimden size uygun saati seçeceksiniz.</p>
-<ol class="steps" id="steps"><li class="on">1. Kısa form</li><li>2. Saat seçimi</li></ol>
+<p class="crumb"><a href="/">Ana sayfa</a> / Randevu talebi</p>
+<h1>Randevu talebi</h1>
+<p class="lead">Size daha iyi yardımcı olabilmem için birkaç kısa soru. Formu gönderdikten sonra size en kısa sürede telefonla ya da e-postayla dönüş yapılacaktır.</p>
 
 <form id="pre" novalidate>
   <div class="row2">
@@ -66,7 +65,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
       <label><input type="radio" name="yas" value="18 yaş ve üzeri"> 18 yaş ve üzeri</label>
       <label><input type="radio" name="yas" value="18 yaş altı (ebeveyn)"> 18 yaş altı bir gencim / çocuğum için</label>
     </div>
-    <p class="hint" id="minor" hidden>18 yaş altı için ön görüşme ebeveyn ya da yasal vasiyle yapılır. Lütfen formdaki bilgileri ebeveyn olarak doldurun.</p>
+    <p class="hint" id="minor" hidden>18 yaş altı için ilk görüşme ebeveyn ya da yasal vasiyle yapılır. Lütfen formdaki bilgileri ebeveyn olarak doldurun.</p>
   </fieldset>
   <fieldset>
     <legend>Hangi konuda destek almak istiyorsunuz? <span class="opt">(birden fazla seçebilirsiniz)</span></legend>
@@ -81,7 +80,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
       <label><input type="checkbox" value="Diğer" id="p-other-box"> Diğer</label>
     </div>
     <input id="p-other" type="text" placeholder="Birkaç kelimeyle yazabilirsiniz" maxlength="120" hidden aria-label="Diğer konu">
-    <p class="hint">Ayrıntıları ön görüşmede konuşacağız; burada kısa bir seçim yeterli.</p>
+    <p class="hint">Ayrıntıları görüşmemizde konuşacağız; burada kısa bir seçim yeterli.</p>
   </fieldset>
   <fieldset>
     <legend>Daha önce terapi aldınız mı?</legend>
@@ -92,16 +91,14 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
   </fieldset>
   <label for="p-budget">Terapi için ayırabileceğiniz seans başı bütçe <span class="opt">(isteğe bağlı)</span><input id="p-budget" type="text" maxlength="80">
     <span class="hint">Size en uygun yönlendirmeyi yapabilmemiz için soruyoruz.</span></label>
-  <label for="p-consent" class="consent"><input id="p-consent" type="checkbox" required><span><a href="/#gizlilik" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum; bu formda paylaştığım bilgilerin ön görüşme talebime dönüş yapılması amacıyla işlenmesine ve bu amaçla yurt dışındaki sunuculara aktarılmasına açık rıza veriyorum.</span></label>
+  <label for="p-consent" class="consent"><input id="p-consent" type="checkbox" required><span><a href="/#gizlilik" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum; bu formda paylaştığım bilgilerin randevu talebime dönüş yapılması amacıyla işlenmesine ve bu amaçla yurt dışındaki sunuculara aktarılmasına açık rıza veriyorum.</span></label>
   <p class="err" id="p-err" hidden>Lütfen ad soyad, telefon, e-posta, kimin için olduğu, en az bir konu ve terapi sorusunu doldurup onay kutusunu işaretleyin.</p>
-  <button class="btn" type="submit">Devam et ve saat seç</button>
+  <button class="btn" type="submit">Gönder</button>
 </form>
 
 <div class="done" id="done" hidden>
   <h2>Teşekkürler, bilgileriniz iletildi.</h2>
-  <p>Şimdi son adım: takvimden size uygun saati seçin. Görüşme bağlantısı e-postanıza gelecek.</p>
-  <a class="btn" id="cal" href="https://calendar.app.google/952AbpTUD8zhTBvq5">Takvimi açın ve saat seçin</a>
-  <p class="hint" style="margin-top:14px">Takvim birkaç saniye içinde kendiliğinden açılacak.</p>
+  <p>Sizlere en yakın sürede geri dönülecektir.</p>
 </div>
 
 <p class="note">Online terapi acil durumlar için uygun değildir. Kendinize ya da başkasına zarar verme düşünceniz varsa 112'yi arayın ya da en yakın acil servise başvurun.</p>
@@ -110,7 +107,6 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var CAL = "https://calendar.app.google/952AbpTUD8zhTBvq5";
   var radio = function (n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
   document.querySelectorAll('input[name="yas"]').forEach(function (r) {
     r.addEventListener("change", function () { $("minor").hidden = radio("yas").indexOf("altı") < 0; });
@@ -126,7 +122,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
       radio("yas") && topics.length && radio("once") && $("p-consent").checked;
     $("p-err").hidden = !!ok;
     if (!ok) return;
-    var data = { _subject: "Ön görüşme formu - " + v("p-name"), _template: "table", _captcha: "false",
+    var data = { _subject: "Randevu talebi - " + v("p-name"), _template: "table", _captcha: "false",
       ad_soyad: v("p-name"), telefon: v("p-phone"), email: v("p-mail"), ulke: v("p-country"),
       kimin_icin: radio("yas"), destek_konusu: topics.join(", "), daha_once_terapi: radio("once"), butce: v("p-budget"), kvkk_onayi: "evet" };
     if (window.gtag) gtag("event", "on_gorusme_formu");
@@ -134,9 +130,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), keepalive: true
     }).catch(function () {});
     $("pre").hidden = true; $("done").hidden = false;
-    var s = $("steps").children; s[0].className = ""; s[1].className = "on";
     $("done").scrollIntoView({ block: "center", behavior: "smooth" });
-    setTimeout(function () { location.href = CAL; }, 4000);
   });
 })();
 </script>
