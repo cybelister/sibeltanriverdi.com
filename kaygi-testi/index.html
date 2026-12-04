@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>Kaygı düzeyiniz nasıl? Kısa test | Psikolog Sibel Tanrıverdi</title>
-<meta name="description" content="Son haftalarda kaygı sizi ne kadar etkiliyor? 10 soruluk, 2 dakikalık bu kısa testle iç denizinizin durumuna bakın. Uzman Klinik Psikolog Sibel Tanrıverdi hazırladı.">
+<meta name="description" content="Son haftalarda kaygı sizi ne kadar etkiliyor? 15 soruluk, 3 dakikalık bu kısa testle iç denizinizin durumuna bakın. Uzman Klinik Psikolog Sibel Tanrıverdi hazırladı.">
 <link rel="canonical" href="https://sibeltanriverdi.com/kaygi-testi/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Kaygı düzeyiniz nasıl? Kısa test">
-<meta property="og:description" content="İç denizinizde hava nasıl? 10 soruluk, 2 dakikalık kısa bir öz-değerlendirme.">
+<meta property="og:description" content="İç denizinizde hava nasıl? 15 soruluk, 3 dakikalık kısa bir öz-değerlendirme.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sibeltanriverdi.com/kaygi-testi/">
 <meta property="og:image" content="https://sibeltanriverdi.com/og.png">
@@ -65,7 +65,7 @@
 <p class="crumb"><a href="/">Ana sayfa</a> / <a href="/testler/">Testler</a></p>
 
 <section id="intro" class="qz">
-  <span class="qz-eyebrow">Kısa öz-değerlendirme · 10 soru · 2 dakika</span>
+  <span class="qz-eyebrow">Kısa öz-değerlendirme · 15 soru · 3 dakika</span>
   <h1 style="margin:0">Kaygı düzeyiniz nasıl?</h1>
   <p class="lead">Kaygı hepimizin içinde bir deniz gibidir: bazen sakin, bazen dalgalı. Bu kısa test, son zamanlarda kaygının günlük hayatınızı ne kadar etkilediğine bakmanıza yardım eder. Doğru ya da yanlış cevap yok; son iki haftanızı düşünerek yanıtlayın.</p>
   <div class="qz-row"><button class="qz-btn" id="start">Teste başla</button></div>
@@ -73,7 +73,7 @@
 </section>
 
 <section id="quiz" class="qz" hidden>
-  <div class="qz-meta"><span id="count">Soru 1 / 10</span><span id="pct">0%</span></div>
+  <div class="qz-meta"><span id="count">Soru 1 / 15</span><span id="pct">0%</span></div>
   <div class="qz-bar" aria-hidden="true"><i id="fill"></i></div>
   <p class="qz-q" id="qtext" aria-live="polite"></p>
   <div class="qz-opts" id="opts" role="group" aria-label="Cevap seçenekleri"></div>
@@ -128,8 +128,8 @@
 
 <script>
 const SLUG="kaygi-testi", SCORELABEL="Sakinlik puanınız", SHARE="\"Kaygı düzeyin nasıl?\" testinde sonucum";
-const Q=[{"t": "Gün içinde zihnim sık sık \"ya kötü bir şey olursa\" düşüncelerine kayar.", "r": true, "s": "Zihniniz \"ya olursa\" senaryolarına çok kapılmıyor."}, {"t": "Endişelendiğimde kendimi sakinleştirmenin bir yolunu bulabilirim.", "r": false, "s": "Endişelendiğinizde kendinizi sakinleştirebiliyorsunuz."}, {"t": "Kalp çarpıntısı, nefes darlığı ya da mide sıkışması gibi bedensel gerginlikler yaşarım.", "r": true, "s": "Bedeniniz kaygıyı yoğun belirtilerle taşımıyor."}, {"t": "Kaygı yüzünden yapmak istediğim şeyleri ertelerim ya da onlardan kaçarım.", "r": true, "s": "Kaygı, yapmak istediklerinizin önüne geçmiyor."}, {"t": "Belirsiz bir durumda bile işler bir şekilde yoluna girer diye düşünebilirim.", "r": false, "s": "Belirsizliğe dayanabiliyor ve işlerin yoluna gireceğine güvenebiliyorsunuz."}, {"t": "Endişelerim yüzünden uykuya dalmakta zorlanırım.", "r": true, "s": "Endişeleriniz uykunuzu kaçırmıyor."}, {"t": "Kendimi gergin, tetikte ya da huzursuz hissederim.", "r": true, "s": "Gün içinde kendinizi çoğunlukla rahat hissediyorsunuz."}, {"t": "Bir sorun çıktığında onu adım adım çözebileceğime inanırım.", "r": false, "s": "Sorunlarla baş edebileceğinize inanıyorsunuz."}, {"t": "Küçük şeyleri bile kafamda büyütürüm.", "r": true, "s": "Olayları olduğu boyutta görebiliyorsunuz."}, {"t": "Kendime dinlenmek ve rahatlamak için zaman ayırabilirim.", "r": false, "s": "Kendinize rahatlama zamanı ayırabiliyorsunuz."}];
-const GROW=["\"Ya olursa\" düşüncesi geldiğinde onu bir kağıda yazmak ve \"Bu bir düşünce, gerçek değil\" demek.", "Endişe geldiğinde 4 saniye nefes alıp 6 saniyede vermek; uzun nefes vermek bedeni sakinleştirir.", "Bedeninizdeki gerginliği fark edip omuzlarınızı, çenenizi ve karnınızı bilinçli olarak gevşetmek.", "Kaçındığınız küçük bir işi seçip bugün sadece 5 dakikasını yapmak.", "Belirsizlik karşısında \"Şu an kontrol edebileceğim tek şey ne?\" diye sormak.", "Yatmadan bir saat önce endişelerinizi bir deftere boşaltıp defteri kapatmak.", "Gün içinde iki kez bir dakika durup çevrenizde gördüğünüz beş şeyi saymak.", "Bir sorunu en küçük ilk adımına bölmek ve sadece o adıma odaklanmak.", "Kafanızda büyüttüğünüz bir konuyu bir arkadaşınıza anlatıp onun nasıl gördüğünü sormak.", "Takviminize her gün 15 dakikalık bir \"hiçbir şey yapmama\" zamanı koymak."];
+const Q=[{"t": "Gün içinde zihnim sık sık \"ya kötü bir şey olursa\" düşüncelerine kayar.", "r": true, "s": "Zihniniz \"ya olursa\" senaryolarına çok kapılmıyor."}, {"t": "Endişelendiğimde kendimi sakinleştirmenin bir yolunu bulabilirim.", "r": false, "s": "Endişelendiğinizde kendinizi sakinleştirebiliyorsunuz."}, {"t": "Kalp çarpıntısı, nefes darlığı ya da mide sıkışması gibi bedensel gerginlikler yaşarım.", "r": true, "s": "Bedeniniz kaygıyı yoğun belirtilerle taşımıyor."}, {"t": "Kaygı yüzünden yapmak istediğim şeyleri ertelerim ya da onlardan kaçarım.", "r": true, "s": "Kaygı, yapmak istediklerinizin önüne geçmiyor."}, {"t": "Belirsiz bir durumda bile işler bir şekilde yoluna girer diye düşünebilirim.", "r": false, "s": "Belirsizliğe dayanabiliyor ve işlerin yoluna gireceğine güvenebiliyorsunuz."}, {"t": "Endişelerim yüzünden uykuya dalmakta zorlanırım.", "r": true, "s": "Endişeleriniz uykunuzu kaçırmıyor."}, {"t": "Kendimi gergin, tetikte ya da huzursuz hissederim.", "r": true, "s": "Gün içinde kendinizi çoğunlukla rahat hissediyorsunuz."}, {"t": "Bir sorun çıktığında onu adım adım çözebileceğime inanırım.", "r": false, "s": "Sorunlarla baş edebileceğinize inanıyorsunuz."}, {"t": "Küçük şeyleri bile kafamda büyütürüm.", "r": true, "s": "Olayları olduğu boyutta görebiliyorsunuz."}, {"t": "Kendime dinlenmek ve rahatlamak için zaman ayırabilirim.", "r": false, "s": "Kendinize rahatlama zamanı ayırabiliyorsunuz."}, {"t": "Gelecekle ilgili planlar yaparken içimi bir huzursuzluk kaplar.", "r": true, "s": "Geleceği düşünmek sizi huzursuz etmiyor."}, {"t": "Endişelerim olsa da günlük işlerimi yapmaya devam edebilirim.", "r": false, "s": "Endişelerinize rağmen gününüzü sürdürebiliyorsunuz."}, {"t": "Sevdiklerimin başına kötü bir şey geleceği korkusu aklımdan çıkmaz.", "r": true, "s": "Sevdiklerinizle ilgili korkular zihninizi esir almıyor."}, {"t": "İçimi rahatlatmak için sık sık başkalarından \"merak etme, bir şey olmaz\" sözünü duymak isterim.", "r": true, "s": "Rahatlamak için sürekli başkalarının güvencesine ihtiyaç duymuyorsunuz."}, {"t": "Kaygılandığımda bunun geçici bir his olduğunu kendime hatırlatabilirim.", "r": false, "s": "Kaygının geçici olduğunu hatırlayabiliyorsunuz."}];
+const GROW=["\"Ya olursa\" düşüncesi geldiğinde onu bir kağıda yazmak ve \"Bu bir düşünce, gerçek değil\" demek.", "Endişe geldiğinde 4 saniye nefes alıp 6 saniyede vermek; uzun nefes vermek bedeni sakinleştirir.", "Bedeninizdeki gerginliği fark edip omuzlarınızı, çenenizi ve karnınızı bilinçli olarak gevşetmek.", "Kaçındığınız küçük bir işi seçip bugün sadece 5 dakikasını yapmak.", "Belirsizlik karşısında \"Şu an kontrol edebileceğim tek şey ne?\" diye sormak.", "Yatmadan bir saat önce endişelerinizi bir deftere boşaltıp defteri kapatmak.", "Gün içinde iki kez bir dakika durup çevrenizde gördüğünüz beş şeyi saymak.", "Bir sorunu en küçük ilk adımına bölmek ve sadece o adıma odaklanmak.", "Kafanızda büyüttüğünüz bir konuyu bir arkadaşınıza anlatıp onun nasıl gördüğünü sormak.", "Takviminize her gün 15 dakikalık bir \"hiçbir şey yapmama\" zamanı koymak.", "Geleceği düşündüğünüzde, sadece bu haftaya ait tek bir küçük planı yapıp gerisini bırakmak.", "Kaygılı günlerde bile yapmaya devam ettiğiniz bir işi fark edip kendinizi takdir etmek.", "Sevdiklerinizle ilgili korku geldiğinde onları aramak yerine korkuyu fark edip birkaç dakika beklemek.", "Güvence isteme ihtiyacı geldiğinde önce kendinize \"Bunu kendime nasıl söylerdim?\" diye sormak.", "Kaygı yükseldiğinde \"Bu bir dalga, yükselir ve iner\" demek ve inişi izlemek."];
 const OPTS=["Hiç katılmıyorum","Pek katılmıyorum","Kararsızım","Katılıyorum","Tamamen katılıyorum"];
 const BANDS=[{"max": 39, "title": "Fırtına", "text": "Son zamanlarda iç denizinizde fırtına var gibi görünüyor. Kaygı bedeninizi, uykunuzu ve gününüzü epey etkiliyor olabilir. Bu bir zayıflık değil; zihninizin sizi korumaya çalışırken fazla çalışması. Kaygı, doğru yöntemlerle en iyi yanıt veren konulardan biridir.", "tips": ["Gün içinde birkaç kez yavaş ve uzun nefes vermeye odaklanın.", "Kaygınızı artıran kafein, uykusuzluk gibi şeyleri bu hafta biraz azaltmayı deneyin.", "Bu yoğunluk birkaç haftadır sürüyorsa bir ruh sağlığı uzmanıyla konuşmak iyi gelebilir."]}, {"max": 69, "title": "Dalgalı deniz", "text": "Denizinizde dalgalar var ama kıyıyı da görebiliyorsunuz. Kaygı zaman zaman yükseliyor, bazı günler sizi yoruyor; yine de baş etme yollarınız var. Hangi durumların dalgaları büyüttüğünü fark etmek, onlarla daha rahat baş etmenin ilk adımı.", "tips": ["Kaygınızın en çok yükseldiği saatleri ve durumları bir hafta boyunca not edin.", "Endişe geldiğinde \"Şu an gerçekten olan ne?\" diye kendinize sorun.", "Sizi sakinleştiren bir etkinliği (yürüyüş, müzik, duş) bilinçli olarak gününüze ekleyin."]}, {"max": 100, "title": "Sakin deniz", "text": "İç denizinizde hava şu sıralar sakin görünüyor. Kaygı elbette zaman zaman geliyordur, ama sizi sürüklemiyor. Bu, kendinizi sakinleştirme ve belirsizliğe dayanma becerilerinizin işlediğini gösteriyor.", "tips": ["Sizi sakin tutan alışkanlıkları fark edin ve zor dönemler için bir yere not edin.", "Stresli bir dönem yaklaştığında bu alışkanlıkları bırakmamaya özen gösterin.", "Kaygıyla zorlanan bir yakınınızı yargılamadan dinlemeyi deneyin."]}];
 function art(s){
@@ -166,7 +166,7 @@ function pick(v){
 function itemScore(k){ const v=ans[k]; return Q[k].r?6-v:v; }
 function finish(){
   const raw=Q.reduce((s,_,k)=>s+itemScore(k),0);
-  const score=Math.round((raw-10)/40*100);
+  const N=Q.length, score=Math.round((raw-N)/(4*N)*100);
   const bi=BANDS.findIndex(b=>score<=b.max), band=BANDS[bi];
   $("rtitle").textContent=band.title;
   $("rscore").textContent=`${SCORELABEL}: ${score} / 100`;

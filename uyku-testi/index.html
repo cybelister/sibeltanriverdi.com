@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>Uykunuz sizi dinlendiriyor mu? Kısa test | Psikolog Sibel Tanrıverdi</title>
-<meta name="description" content="Uykunuz sizi gerçekten dinlendiriyor mu? 10 soruluk, 2 dakikalık bu kısa testle uyku alışkanlıklarınıza bakın. Uzman Klinik Psikolog Sibel Tanrıverdi hazırladı.">
+<meta name="description" content="Uykunuz sizi gerçekten dinlendiriyor mu? 15 soruluk, 3 dakikalık bu kısa testle uyku alışkanlıklarınıza bakın. Uzman Klinik Psikolog Sibel Tanrıverdi hazırladı.">
 <link rel="canonical" href="https://sibeltanriverdi.com/uyku-testi/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Uykunuz sizi dinlendiriyor mu? Kısa test">
-<meta property="og:description" content="Uykunuz sizi dinlendiriyor mu? 10 soruluk, 2 dakikalık kısa bir öz-değerlendirme.">
+<meta property="og:description" content="Uykunuz sizi dinlendiriyor mu? 15 soruluk, 3 dakikalık kısa bir öz-değerlendirme.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sibeltanriverdi.com/uyku-testi/">
 <meta property="og:image" content="https://sibeltanriverdi.com/og.png">
@@ -65,7 +65,7 @@
 <p class="crumb"><a href="/">Ana sayfa</a> / <a href="/testler/">Testler</a></p>
 
 <section id="intro" class="qz">
-  <span class="qz-eyebrow">Kısa öz-değerlendirme · 10 soru · 2 dakika</span>
+  <span class="qz-eyebrow">Kısa öz-değerlendirme · 15 soru · 3 dakika</span>
   <h1 style="margin:0">Uykunuz sizi dinlendiriyor mu?</h1>
   <p class="lead">İyi bir uyku, ertesi günün temelidir. Ama stres, kaygı ve alışkanlıklar uykumuzu fark etmeden bozabilir. Bu kısa test, uykunuzun sizi ne kadar dinlendirdiğine bakmanıza yardım eder. Doğru ya da yanlış cevap yok; son iki haftanızı düşünerek yanıtlayın.</p>
   <div class="qz-row"><button class="qz-btn" id="start">Teste başla</button></div>
@@ -73,7 +73,7 @@
 </section>
 
 <section id="quiz" class="qz" hidden>
-  <div class="qz-meta"><span id="count">Soru 1 / 10</span><span id="pct">0%</span></div>
+  <div class="qz-meta"><span id="count">Soru 1 / 15</span><span id="pct">0%</span></div>
   <div class="qz-bar" aria-hidden="true"><i id="fill"></i></div>
   <p class="qz-q" id="qtext" aria-live="polite"></p>
   <div class="qz-opts" id="opts" role="group" aria-label="Cevap seçenekleri"></div>
@@ -128,8 +128,8 @@
 
 <script>
 const SLUG="uyku-testi", SCORELABEL="Dinlenme puanınız", SHARE="\"Uykun seni dinlendiriyor mu?\" testinde sonucum";
-const Q=[{"t": "Yatağa girdikten sonra uykuya dalmam yarım saatten uzun sürer.", "r": true, "s": "Yatağa girdikten sonra kolayca uykuya dalabiliyorsunuz."}, {"t": "Sabahları kendimi dinlenmiş hissederek uyanırım.", "r": false, "s": "Sabahları dinlenmiş uyanıyorsunuz."}, {"t": "Gece birkaç kez uyanır ve yeniden uyumakta zorlanırım.", "r": true, "s": "Geceleri bölünmeden uyuyabiliyorsunuz."}, {"t": "Hafta içi ve hafta sonu aşağı yukarı aynı saatlerde yatıp kalkarım.", "r": false, "s": "Düzenli bir uyku saatiniz var."}, {"t": "Yatakta zihnim durmadan düşünür, günü ya da yarını kafamda çeviririm.", "r": true, "s": "Yatağa girdiğinizde zihniniz susabiliyor."}, {"t": "Yatmadan önceki son bir saati ekransız ve sakin geçiririm.", "r": false, "s": "Yatmadan önce kendinize sakin bir geçiş zamanı tanıyorsunuz."}, {"t": "Gün içinde uykusuzluk yüzünden dikkatimi toplamakta zorlanırım.", "r": true, "s": "Gün içinde dikkatiniz uykusuzluktan etkilenmiyor."}, {"t": "Uyuyamadığım gecelerde \"yarın mahvolacağım\" diye kaygılanırım.", "r": true, "s": "Uykusuz bir gece sizi büyük bir kaygıya sürüklemiyor."}, {"t": "Yatak odam karanlık, sessiz ve uyumak için rahat bir yerdir.", "r": false, "s": "Yatak odanız uyumaya uygun bir ortam."}, {"t": "Akşamları kahve, çay ya da enerji içeceği içerim.", "r": true, "s": "Akşamları uykunuzu bozacak içeceklerden uzak duruyorsunuz."}];
-const GROW=["20 dakika içinde uyuyamazsanız yataktan kalkıp loş ışıkta sakin bir şey yapmak ve uykunuz gelince dönmek.", "Bir hafta boyunca her sabah aynı saatte kalkmak; düzenli uyanış uykuya dalmayı kolaylaştırır.", "Gece uyandığınızda saate bakmamak; saati görmek zihni hesap yapmaya ve kaygılanmaya iter.", "Hafta sonu bile kalkış saatinizi en fazla bir saat kaydırmak.", "Yatmadan önce 10 dakika aklınızdakileri bir kağıda yazıp \"yarın bakarım\" demek.", "Yatmadan bir saat önce telefonu başka bir odaya bırakmak.", "Öğleden sonra kısa bir yürüyüş yapmak; gün ışığı ve hareket gece uykusunu destekler.", "Uyuyamadığınızda \"Dinlenmek için uyumak şart değil, gözlerimi kapatıp yatmak da dinlendirir\" demek.", "Yatak odanızı biraz daha karanlık ve serin hale getirmek.", "Kafeinli içecekleri öğleden sonra saat 14'ten sonra bırakmayı denemek."];
+const Q=[{"t": "Yatağa girdikten sonra uykuya dalmam yarım saatten uzun sürer.", "r": true, "s": "Yatağa girdikten sonra kolayca uykuya dalabiliyorsunuz."}, {"t": "Sabahları kendimi dinlenmiş hissederek uyanırım.", "r": false, "s": "Sabahları dinlenmiş uyanıyorsunuz."}, {"t": "Gece birkaç kez uyanır ve yeniden uyumakta zorlanırım.", "r": true, "s": "Geceleri bölünmeden uyuyabiliyorsunuz."}, {"t": "Hafta içi ve hafta sonu aşağı yukarı aynı saatlerde yatıp kalkarım.", "r": false, "s": "Düzenli bir uyku saatiniz var."}, {"t": "Yatakta zihnim durmadan düşünür, günü ya da yarını kafamda çeviririm.", "r": true, "s": "Yatağa girdiğinizde zihniniz susabiliyor."}, {"t": "Yatmadan önceki son bir saati ekransız ve sakin geçiririm.", "r": false, "s": "Yatmadan önce kendinize sakin bir geçiş zamanı tanıyorsunuz."}, {"t": "Gün içinde uykusuzluk yüzünden dikkatimi toplamakta zorlanırım.", "r": true, "s": "Gün içinde dikkatiniz uykusuzluktan etkilenmiyor."}, {"t": "Uyuyamadığım gecelerde \"yarın mahvolacağım\" diye kaygılanırım.", "r": true, "s": "Uykusuz bir gece sizi büyük bir kaygıya sürüklemiyor."}, {"t": "Yatak odam karanlık, sessiz ve uyumak için rahat bir yerdir.", "r": false, "s": "Yatak odanız uyumaya uygun bir ortam."}, {"t": "Akşamları kahve, çay ya da enerji içeceği içerim.", "r": true, "s": "Akşamları uykunuzu bozacak içeceklerden uzak duruyorsunuz."}, {"t": "Gün içinde kendimi uykulu hisseder, istemeden uyuklarım.", "r": true, "s": "Gün içinde uykululuk sizi zorlamıyor."}, {"t": "Yatakta telefona bakarak ya da dizi izleyerek uykuya dalarım.", "r": true, "s": "Uykuya ekran olmadan dalabiliyorsunuz."}, {"t": "Uyumadan önce bedenimin gevşediğini hissedebilirim.", "r": false, "s": "Uyumadan önce bedeniniz gevşeyebiliyor."}, {"t": "Sabah erken saatlerde uyanır ve tekrar uyuyamam.", "r": true, "s": "Sabah erkenden uyanıp uykusuz kalmıyorsunuz."}, {"t": "Gün içinde uykuyu telafi etmek için uzun şekerlemeler yaparım.", "r": true, "s": "Gece uykunuzu bozacak uzun şekerlemeler yapmıyorsunuz."}];
+const GROW=["20 dakika içinde uyuyamazsanız yataktan kalkıp loş ışıkta sakin bir şey yapmak ve uykunuz gelince dönmek.", "Bir hafta boyunca her sabah aynı saatte kalkmak; düzenli uyanış uykuya dalmayı kolaylaştırır.", "Gece uyandığınızda saate bakmamak; saati görmek zihni hesap yapmaya ve kaygılanmaya iter.", "Hafta sonu bile kalkış saatinizi en fazla bir saat kaydırmak.", "Yatmadan önce 10 dakika aklınızdakileri bir kağıda yazıp \"yarın bakarım\" demek.", "Yatmadan bir saat önce telefonu başka bir odaya bırakmak.", "Öğleden sonra kısa bir yürüyüş yapmak; gün ışığı ve hareket gece uykusunu destekler.", "Uyuyamadığınızda \"Dinlenmek için uyumak şart değil, gözlerimi kapatıp yatmak da dinlendirir\" demek.", "Yatak odanızı biraz daha karanlık ve serin hale getirmek.", "Kafeinli içecekleri öğleden sonra saat 14'ten sonra bırakmayı denemek.", "Gün içinde uyuklama geldiğinde 5 dakikalık bir yürüyüş ya da yüzünüzü yıkamak.", "Telefonu yatağın yanında değil odanın öbür ucunda şarj etmek.", "Yatakta ayak parmaklarınızdan başınıza kadar her bölgeyi sırayla gevşetmek.", "Sabah erken uyandığınızda yatakta kaygılanmak yerine sakin bir nefes egzersizi yapmak.", "Şekerlemeyi öğleden önce ve en fazla 20 dakikayla sınırlamak."];
 const OPTS=["Hiç katılmıyorum","Pek katılmıyorum","Kararsızım","Katılıyorum","Tamamen katılıyorum"];
 const BANDS=[{"max": 39, "title": "Yorgun uyanışlar", "text": "Uykunuz son zamanlarda sizi pek dinlendirmiyor gibi görünüyor. Uykuya dalmak, uykuyu sürdürmek ya da sabah dinç uyanmak zorlaşmış olabilir. Uyku sorunları çoğu zaman stres ve kaygıyla birlikte gelir ve doğru yöntemlerle düzelebilir. Bedensel bir neden olup olmadığını bir hekime de danışmanızı öneririm.", "tips": ["Bu hafta her sabah aynı saatte kalkın, gece ne kadar uyumuş olursanız olun.", "Yatağı sadece uyku için kullanın; telefon, dizi ve iş için başka bir yer seçin.", "Uyku sorunu birkaç haftadır sürüyorsa bir hekime ve ruh sağlığı uzmanına danışmak iyi gelebilir."]}, {"max": 69, "title": "Yarım dinlenme", "text": "Uykunuz sizi kısmen dinlendiriyor. Bazı geceler iyi geçiyor, bazıları ise bölünüyor ya da geç başlıyor. Küçük alışkanlık değişiklikleri çoğu zaman büyük fark yaratır.", "tips": ["Yatmadan önceki son saatinizi sakin bir rutine çevirin: ılık duş, kitap, loş ışık.", "Uyku saatlerinizi ve sabahki dinçliğinizi bir hafta not edip bağlantıya bakın.", "Akşam kafeinini ve geç saatte ağır yemeği azaltmayı deneyin."]}, {"max": 100, "title": "Dinlendirici uyku", "text": "Uykunuz sizi iyi dinlendiriyor görünüyor. Düzenli saatleriniz ve sakin bir geçiş zamanınız olması uykuyu korur. Stresli dönemlerde de bu alışkanlıkları sürdürmek önemlidir.", "tips": ["Sizi iyi uyutan alışkanlıkları fark edin ve yoğun dönemlerde bırakmayın.", "Seyahat ya da yoğunluk sonrası uyku saatlerinizi hızla eski düzenine döndürün.", "Uykusuzlukla zorlanan bir yakınınızla bu alışkanlıkları paylaşabilirsiniz."]}];
 function art(s){
@@ -168,7 +168,7 @@ function pick(v){
 function itemScore(k){ const v=ans[k]; return Q[k].r?6-v:v; }
 function finish(){
   const raw=Q.reduce((s,_,k)=>s+itemScore(k),0);
-  const score=Math.round((raw-10)/40*100);
+  const N=Q.length, score=Math.round((raw-N)/(4*N)*100);
   const bi=BANDS.findIndex(b=>score<=b.max), band=BANDS[bi];
   $("rtitle").textContent=band.title;
   $("rscore").textContent=`${SCORELABEL}: ${score} / 100`;
