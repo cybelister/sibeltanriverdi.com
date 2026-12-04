@@ -53,6 +53,26 @@
 .qz-split > div, .qz-block { min-width: 0; display: flex; flex-direction: column; gap: 6px }
 .qz-share { background: var(--accent-soft); border-radius: 10px; padding: 14px; font-size: .95rem; user-select: all }
 @media (prefers-reduced-motion: reduce) { .qz-bar i { transition: none } }
+
+/* etkileşimli şıklar */
+.qz-q.in { animation: qzin .35s ease both }
+@keyframes qzin { from { opacity: 0; transform: translateX(14px) } to { opacity: 1; transform: none } }
+@keyframes qzpop { 0% { transform: scale(1) } 40% { transform: scale(1.18) } 100% { transform: scale(1) } }
+@keyframes qzring { from { box-shadow: 0 0 0 0 rgba(79,107,87,.45) } to { box-shadow: 0 0 0 14px rgba(79,107,87,0) } }
+@media (prefers-reduced-motion: reduce) { .qz-q.in, .qz-b.on i, .qz-c.on { animation: none !important } }
+
+.qz-c { font: inherit; font-size: 1rem; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s, transform .12s; -webkit-tap-highlight-color: transparent }
+.qz-c:hover { border-color: var(--c); transform: translateY(-1px) }
+.qz-c:active { transform: scale(.98) }
+.qz-c .qz-lv { display: flex; gap: 3px; align-items: flex-end; height: 22px; flex: none }
+.qz-c .qz-lv u { width: 5px; border-radius: 2px; background: var(--line); text-decoration: none }
+.qz-c .qz-lv u.f { background: var(--c) }
+.qz-c .qz-ck { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; flex: none; transition: background .2s, border-color .2s }
+.qz-c .qz-ck svg { opacity: 0 }
+.qz-c.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); animation: qzpop .3s ease }
+.qz-c.on .qz-ck { background: var(--c); border-color: var(--c) }
+.qz-c.on .qz-ck svg { opacity: 1 }
+.qz-c:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 </style>
 </head>
 <body>
@@ -148,21 +168,32 @@ function render(){
   const done=ans.filter(a=>a!==null).length;
   $("pct").textContent=Math.round(done/Q.length*100)+"%";
   $("fill").style.width=(done/Q.length*100)+"%";
-  $("qtext").textContent=Q[i].t;
+  const qt=$("qtext"); qt.textContent=Q[i].t; qt.classList.remove("in"); void qt.offsetWidth; qt.classList.add("in");
   const box=$("opts"); box.innerHTML="";
-  OPTS.forEach((o,k)=>{
+  const L=optsFor(i);
+  L.forEach(([o,v],k)=>{
     const b=document.createElement("button");
-    b.className="qz-opt"; b.type="button"; b.id="opt"+k;
-    b.setAttribute("aria-pressed",ans[i]===k+1?"true":"false");
-    b.innerHTML=`<b>${k+1}</b><span>${o}</span>`;
-    b.onclick=()=>pick(k+1);
+    b.className="qz-c"+(ans[i]===v?" on":""); b.type="button"; b.id="opt"+k;
+    b.style.setProperty("--c",COL[v-1]);
+    b.setAttribute("aria-pressed",ans[i]===v?"true":"false"); b.dataset.v=v;
+    const bars=[1,2,3,4,5].map(n=>`<u class="${n<=v?"f":""}" style="height:${6+n*3}px"></u>`).join("");
+    b.innerHTML=`<span class="qz-lv" aria-hidden="true">${bars}</span><span>${o}</span><span class="qz-ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+    b.onclick=()=>pick(v);
     box.appendChild(b);
   });
   $("back").disabled=i===0;
 }
+const COL=["#a8705f","#c49a8a","#8f9895","#86a08d","#4f6b57"];
+// Her üçüncü soru Evet / Bazen / Hayır biçiminde
+function optsFor(n){ return n%3===2 ? [["Hayır",1],["Bazen",3],["Evet",5]] : OPTS.map((o,k)=>[o,k+1]); }
+let busy=false;
 function pick(v){
-  ans[i]=v; render();
-  setTimeout(()=>{ if(i<Q.length-1){i++;render();} else finish(); },220);
+  if(busy) return; busy=true;
+  ans[i]=v;
+  document.querySelectorAll("#opts [aria-pressed]").forEach(b=>{const on=+b.dataset.v===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");});
+  const done=ans.filter(a=>a!==null).length;
+  $("pct").textContent=Math.round(done/Q.length*100)+"%"; $("fill").style.width=(done/Q.length*100)+"%";
+  setTimeout(()=>{ busy=false; if(i<Q.length-1){i++;render();} else finish(); },420);
 }
 function itemScore(k){ const v=ans[k]; return Q[k].r?6-v:v; }
 function finish(){
@@ -193,7 +224,7 @@ $("copy").onclick=()=>{
 };
 document.addEventListener("keydown",e=>{
   if($("quiz").hidden) return;
-  const n=parseInt(e.key,10); if(n>=1&&n<=5) pick(n);
+  const n=parseInt(e.key,10), L=optsFor(i); if(n>=1&&n<=L.length) pick(L[n-1][1]);
 });
 </script>
 <script src="/consent.js" defer></script>
