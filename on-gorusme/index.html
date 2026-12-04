@@ -107,6 +107,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var AUTO = "Merhaba,\n\nRandevu talebiniz bana ulaştı, ilginiz için teşekkür ederim. Aşağıda seanslar ve ücretler hakkında bilgileri bulabilirsiniz.\n\nSÜREÇ NASIL İŞLİYOR?\n1. Terapi desteği almak isterseniz, size uygun gün ve saatleri bu e-postaya yanıt olarak yazıyorsunuz.\n2. Ben size dönüş yaparak ilk seansın gününü ve saatini netleştiriyorum.\n3. İlk seanstan önce ön bilgi formunu doldurmanızı rica ediyorum.\n\nSEANS BİLGİLERİ\n- Seanslar online, Google Meet üzerinden ve Türkçe yapılır.\n- Bir seans 45 dakikadır. Genellikle haftada bir seansla başlanır.\n- Çalıştığım yaklaşımlar: Bilişsel Davranışçı Terapi (BDT), EMDR, Kabul ve Kararlılık Terapisi (ACT) ve Hipnoterapi.\n- Çalışma saatleri: hafta içi 09.00-19.00, salı ve perşembe 22.00'ye kadar (Türkiye saati).\n\nÜCRET VE ÖDEME\n- Türkiye: 2.000 TL\n- Avrupa: 75 €\n- ABD ve diğer ülkeler: 80 $\n- Ödeme seanstan önce havale/EFT veya Wise ile yapılır.\n- Seans iptali ya da ertelemesi en az 24 saat önceden bildirilmelidir. Daha geç bildirilen iptallerde seans ücreti alınır.\n\nTerapi desteği almak isterseniz, size uygun gün ve saatleri bu e-postaya yanıt olarak yazmanız yeterli.\n\nGİZLİLİK\nGörüşmelerimiz gizlidir ve kayıt alınmaz.\n\nÖn bilgi formu:\nhttps://docs.google.com/forms/d/17dDNpAPeaWpoi4RU7fAJhv3fWsCXqwWJSaRdr3qtkF8/viewform\n\nAcil bir durumdaysanız lütfen 112'yi arayın.\n\nSevgilerimle,\nUzm. Klinik Psk. Sibel Tanrıverdi\nhttps://sibeltanriverdi.com";
   var radio = function (n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
   document.querySelectorAll('input[name="yas"]').forEach(function (r) {
     r.addEventListener("change", function () { $("minor").hidden = radio("yas").indexOf("altı") < 0; });
@@ -122,7 +123,7 @@ button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; justif
       radio("yas") && topics.length && radio("once") && $("p-consent").checked;
     $("p-err").hidden = !!ok;
     if (!ok) return;
-    var data = { _subject: "Randevu talebi - " + v("p-name"), _template: "table", _captcha: "false",
+    var data = { _subject: "Randevu talebi - " + v("p-name"), _template: "table", _captcha: "false", _autoresponse: AUTO,
       ad_soyad: v("p-name"), telefon: v("p-phone"), email: v("p-mail"), ulke: v("p-country"),
       kimin_icin: radio("yas"), destek_konusu: topics.join(", "), daha_once_terapi: radio("once"), butce: v("p-budget"), kvkk_onayi: "evet" };
     if (window.gtag) gtag("event", "on_gorusme_formu");
