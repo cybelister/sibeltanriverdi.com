@@ -152,13 +152,13 @@ const Q=[
  {t:"Üzgün hissettiğimde bunu fark edip adını koyabilirim.",r:false,s:"Duygularınızı fark edip adlandırabiliyorsunuz."},
  {t:"Hoşuma gitmeyen bir duygu geldiğinde hemen kendimi başka bir şeyle meşgul ederim.",r:true,s:"Zor duygulardan hemen kaçmak yerine onlarla kalabiliyorsunuz."},
  {t:"Öfkelendiğimde \"bunu hissetmemeliyim\" diye kendime kızarım.",r:true,s:"Öfkenizi hissettiğiniz için kendinizi cezalandırmıyorsunuz."},
- {t:"Zor bir duygunun bir süre sonra kendiliğinden geçeceğini bilirim.",r:false,s:"Duyguların gelip geçici olduğuna güveniyorsunuz."},
+ {t:"Zor bir duygunun bir süre sonra kendiliğinden geçeceğini bilirim.", "f": "k",r:false,s:"Duyguların gelip geçici olduğuna güveniyorsunuz."},
  {t:"Kaygılandığımda bu duyguyu bastırmak için çok enerji harcarım.",r:true,s:"Kaygıyı bastırmaya uğraşmak yerine ona yer açabiliyorsunuz."},
  {t:"Duygularımı yargılamadan, merakla izleyebilirim.",r:false,s:"Duygularınıza yargısız bir merakla bakabiliyorsunuz."},
  {t:"Yakınlarıma nasıl hissettiğimi söyleyebilirim.",r:false,s:"Hissettiklerinizi yakınlarınızla paylaşabiliyorsunuz."},
  {t:"Olumsuz duygular bana bir zayıflık işareti gibi gelir.",r:true,s:"Olumsuz duyguları zayıflık olarak görmüyorsunuz."},
- {t:"Bir duyguyu hissetmek, ona göre davranmak zorunda olduğum anlamına gelmez.",r:false,s:"Duyguyu hissetmekle ona göre davranmayı birbirinden ayırabiliyorsunuz."},
- {t:"Bazı duygularımı kendimden bile saklarım.",r:true,s:"Duygularınızı kendinizden saklamıyorsunuz."}
+ {t:"Bir duyguyu hissetmek, ona göre davranmak zorunda olduğum anlamına gelmez.", "f": "k",r:false,s:"Duyguyu hissetmekle ona göre davranmayı birbirinden ayırabiliyorsunuz."},
+ {t:"Bazı duygularımı kendimden bile saklarım.", "f": "e",r:true,s:"Duygularınızı kendinizden saklamıyorsunuz."}
 ];
 const GROW=[
  "Duygunuzu fark edip ona bir isim vermek. \"Şu an üzgünüm\" demek bile duyguyu yumuşatır.",
@@ -172,7 +172,7 @@ const GROW=[
  "Duyguyu hissetmekle ona göre davranmayı ayırmak: \"Öfkeliyim, ama şimdi bağırmayı seçmiyorum.\"",
  "Gün sonunda kendinize \"Bugün neyi hissetmemeye çalıştım?\" diye sormak."
 ];
-const OPTS=["Hiç katılmıyorum","Pek katılmıyorum","Kararsızım","Katılıyorum","Tamamen katılıyorum"];
+const OPTS=["Hiç","Nadiren","Bazen","Sık sık","Her zaman"];
 const BANDS=[
  {max:39,title:"Kapı kilitli",door:0,
   text:"Sevmediğiniz duygular kapınızı çaldığında kapıyı sıkıca kapalı tutmaya çalışıyor gibisiniz. Bu çoğu zaman bir zamanlar işe yaramış bir korunma yoludur. Ama bastırılan duygular gitmez; kapının arkasında beklerken daha da yorar. Küçük adımlarla kapıyı aralamayı deneyebilirsiniz.",
@@ -212,8 +212,12 @@ function render(){
 }
 
 const COL=["#a8705f","#c49a8a","#8f9895","#86a08d","#4f6b57"];
-// Her üçüncü soru Evet / Bazen / Hayır biçiminde
-function optsFor(n){ return n%3===2 ? [["Hayır",1],["Bazen",3],["Evet",5]] : OPTS.map((o,k)=>[o,k+1]); }
+// f:"k" Hayır/Kısmen/Evet, f:"e" Hayır/Bazen/Evet, diğerleri sıklık ölçeği
+function optsFor(n){
+  if(Q[n].f==="k") return [["Hayır",1],["Kısmen",3],["Evet",5]];
+  if(Q[n].f==="e") return [["Hayır",1],["Bazen",3],["Evet",5]];
+  return OPTS.map((o,k)=>[o,k+1]);
+}
 let busy=false;
 function pick(v){
   if(busy) return; busy=true;
